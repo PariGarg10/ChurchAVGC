@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { withBase } from "@/lib/base-path";
 
 const nav = [
   { href: "/#process", label: "What We Do" },
@@ -31,7 +32,7 @@ export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
       }`}
     >
       <div className="container-page flex h-16 sm:h-20 items-center justify-between gap-4 sm:gap-6">
-        <a href="/" className="flex items-center group shrink-0">
+        <a href={withBase("/")} className="flex items-center group shrink-0">
           <img
             src={`${baseUrl}${solid ? "avgc-logo-light.png" : "avgc-logo-dark.png"}`}
             alt="AVGC logo"
@@ -43,7 +44,7 @@ export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
           {nav.map((item) => (
             <a
               key={item.href}
-              href={item.href}
+              href={withBase(item.href)}
               className={`text-base xl:text-[1.05rem] font-medium transition-colors ${
                 solid
                   ? "text-[color:var(--ink)] hover:text-[color:var(--gold)]"
@@ -56,7 +57,7 @@ export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
         </nav>
 
         <div className="hidden lg:flex items-center shrink-0">
-          <a href="/#contact" className="btn-primary !text-sm xl:!text-[0.95rem]" style={{ minHeight: 44, height: 44, padding: "0 1rem" }}>
+          <a href={withBase("/#contact")} className="btn-primary !text-sm xl:!text-[0.95rem]" style={{ minHeight: 44, height: 44, padding: "0 1rem" }}>
             <span className="hidden xl:inline">Start a Conversation</span>
             <span className="xl:hidden">Start</span>
           </a>
@@ -80,14 +81,14 @@ export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
             {nav.map((item) => (
               <a
                 key={item.href}
-                href={item.href}
+                href={withBase(item.href)}
                 onClick={() => setOpen(false)}
                 className="text-lg font-medium text-[color:var(--ink)]"
               >
                 {item.label}
               </a>
             ))}
-            <a href="/#contact" onClick={() => setOpen(false)} className="btn-primary mt-2">
+            <a href={withBase("/#contact")} onClick={() => setOpen(false)} className="btn-primary mt-2">
               Start a Conversation
             </a>
           </div>

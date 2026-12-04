@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 
-const BASE_URL = "";
+// e.g. "https://avgcstudios.com/faithservices" for the Bluehost build (VITE_SITE_ORIGIN is set in deploy/bluehost/build.sh).
+const BASE_URL = `${import.meta.env.VITE_SITE_ORIGIN ?? ""}${import.meta.env.BASE_URL}`.replace(/\/$/, "");
 
 interface SitemapEntry {
   path: string;

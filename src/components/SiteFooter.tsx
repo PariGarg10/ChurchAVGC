@@ -1,4 +1,5 @@
 import { CONTACT_EMAIL } from "@/lib/contact";
+import { withBase } from "@/lib/base-path";
 
 const exploreLinks = [
   ["/#process", "What we do"],
@@ -23,7 +24,7 @@ export function SiteFooter() {
           <ul className="mt-4 space-y-3 text-sm">
             {exploreLinks.map(([href, label]) => (
               <li key={href}>
-                <a href={href} className="hover:text-[color:var(--gold)] transition-colors">
+                <a href={withBase(href)} className="hover:text-[color:var(--gold)] transition-colors">
                   {label}
                 </a>
               </li>
@@ -39,7 +40,7 @@ export function SiteFooter() {
               </a>
             </li>
           </ul>
-          <a href="/#contact" className="btn-gold mt-6 inline-flex w-full sm:w-auto justify-center" style={{ minHeight: 48 }}>
+          <a href={withBase("/#contact")} className="btn-gold mt-6 inline-flex w-full sm:w-auto justify-center" style={{ minHeight: 48 }}>
             Start a Conversation
           </a>
         </div>
@@ -50,11 +51,11 @@ export function SiteFooter() {
             <span>© {new Date().getFullYear()} AVGC Studios. All rights reserved.</span>
             <span className="hidden sm:inline text-[color:var(--cream)]/30">|</span>
             <div className="flex flex-wrap items-center gap-2 sm:gap-4">
-              <a href="/privacy-policy" className="hover:text-[color:var(--gold)] transition-colors">
+              <a href={withBase("/privacy-policy")} className="hover:text-[color:var(--gold)] transition-colors">
                 Privacy Policy
               </a>
               <span className="text-[color:var(--cream)]/30">|</span>
-              <a href="/terms-and-conditions" className="hover:text-[color:var(--gold)] transition-colors">
+              <a href={withBase("/terms-and-conditions")} className="hover:text-[color:var(--gold)] transition-colors">
                 Terms & Conditions
               </a>
             </div>

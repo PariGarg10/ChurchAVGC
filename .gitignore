@@ -32,3 +32,4 @@ dist-ssr
 *.sln
 *.sw?
 public/videos/*.mp4
+dist-bluehost
